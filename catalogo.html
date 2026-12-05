@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Mis cursos · PROMOVILIDAD</title>
+  <meta name="description" content="Aula Virtual PROMOVILIDAD: cursos de capacitación en Movilidad Urbana Sostenible."/>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"/>
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <link rel="stylesheet" href="css/styles.css?v=202612051300"/>
+  <script src="js/tema.js?v=202612051300"></script>
+  <link rel="stylesheet" href="vendor/fontawesome-6.5.0/css/all.min.css"/>
+</head>
+<body data-page="catalogo">
+
+  <div id="carga-global" class="carga-global" role="status">
+    <div class="carga-caja"><div class="carga-spin"></div><p>Cargando tus cursos...</p></div>
+  </div>
+
+  <header class="cat-header">
+    <a class="cat-brand" href="catalogo.html" title="Mis cursos">
+      <img class="app-logo-img" src="assets/logo-promovilidad-color.webp" width="720" height="81" alt="PROMOVILIDAD"/>
+      <span class="marca-sep"></span><span class="marca-txt">Aula Virtual</span>
+    </a>
+    <div class="cat-user">
+      <a href="perfil.html" class="cat-user-link" title="Mi perfil">
+        <div class="cat-user-av" id="cat-initials">??</div>
+        <div class="cat-user-info">
+          <strong id="cat-nombre">Cargando...</strong>
+          <span id="cat-perfil"></span>
+        </div>
+      </a>
+      <button class="btn btn-sm btn-ghost tema-btn" type="button" data-tema-btn aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><i class="fa-solid fa-moon"></i></button>
+      <button class="btn btn-sm btn-ghost" id="btn-salir">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="cat-body">
+
+    <div class="cat-hero fu">
+      <p class="cat-saludo" id="cat-saludo">Hola</p>
+      <h1>Mis cursos</h1>
+      <p id="cat-subtitulo">Cursos disponibles para tu perfil</p>
+    </div>
+
+    <div class="cat-stats fu d1">
+      <div class="stat-card">
+        <span class="stat-ic ic-azul"><i class="fa-solid fa-book-open-reader"></i></span>
+        <div><div class="num" id="stat-encurso">—</div><div class="lbl">En curso</div></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-ic ic-verde"><i class="fa-solid fa-award"></i></span>
+        <div><div class="num" id="stat-completados">—</div><div class="lbl">Aprobados</div></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-ic ic-gris"><i class="fa-solid fa-layer-group"></i></span>
+        <div><div class="num" id="stat-disponibles">—</div><div class="lbl">Por empezar</div></div>
+      </div>
+    </div>
+
+    <section id="sec-matriculados" class="cat-sec" style="display:none">
+      <h2 class="cat-sec-tit">Inscritos</h2>
+      <div class="cur-grid" id="grid-matriculados"></div>
+    </section>
+
+    <section id="sec-disponibles" class="cat-sec">
+      <h2 class="cat-sec-tit">Disponibles para ti</h2>
+      <div class="cur-grid" id="grid-disponibles">
+        <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Cargando cursos...</div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="pie-inst">
+    <div class="pie-inst-in">
+      <span><strong>PROMOVILIDAD</strong> · Programa Nacional de Transporte Urbano Sostenible</span>
+      <a href="privacidad.html">Política de privacidad</a>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal fu">
+      <h3 id="modal-titulo">¿Matricularte en este curso?</h3>
+      <p id="modal-desc">Al matricularte tendrás acceso completo al contenido, exámenes y podrás entregar el trabajo final para obtener tu constancia.</p>
+      <div class="modal-acts">
+        <button class="btn btn-ghost" id="modal-cancelar">Cancelar</button>
+        <button class="btn btn-grad" id="modal-confirmar">
+          <i class="fa-solid fa-check"></i> Matricularme
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="js/supabase.js?v=202612051300"></script>
+  <script type="module" src="js/app.js?v=202612051300"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Panel Admin · PROMOVILIDAD</title>
+  <meta name="description" content="Aula Virtual PROMOVILIDAD: cursos de capacitación en Movilidad Urbana Sostenible."/>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"/>
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <link rel="stylesheet" href="css/styles.css?v=202612051300"/>
+  <script src="js/tema.js?v=202612051300"></script>
+  <link rel="stylesheet" href="vendor/fontawesome-6.5.0/css/all.min.css"/>
+</head>
+<body data-page="admin">
+
+  <div id="carga-global" class="carga-global" role="status">
+    <div class="carga-caja"><div class="carga-spin"></div><p>Cargando el panel...</p></div>
+  </div>
+
+  <header class="admin-header">
+    <div class="admin-brand">
+      <img class="app-logo-img" src="assets/logo-promovilidad-color.webp" width="720" height="81" alt="PROMOVILIDAD"/>
+      <span class="admin-badge"><i class="fa-solid fa-shield-halved"></i> Administración</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:12px;color:var(--muted)" id="admin-email"></span>
+
+      <button class="btn btn-sm btn-ghost" id="btn-respaldo" hidden title="Descarga en Excel todos los datos de la plataforma">
+        <i class="fa-solid fa-database"></i> Descargar respaldo
+      </button>
+      <button class="btn btn-sm btn-ghost tema-btn" type="button" data-tema-btn aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><i class="fa-solid fa-moon"></i></button>
+      <button class="btn btn-sm btn-ghost" id="btn-salir">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> Salir
+      </button>
+    </div>
+  </header>
+
+  <div class="admin-body">
+
+    <div class="admin-hero fu">
+      <h1>Panel de administración</h1>
+      <p>Aprueba alumnos, revisa trabajos, responde consultas y gestiona los cursos.</p>
+    </div>
+
+    <div class="admin-stats fu">
+      <div class="stat-box">
+        <span class="stat-ic ic-ambar"><i class="fa-solid fa-user-clock"></i></span>
+        <div><div class="n" id="stat-pendientes">—</div><div class="l">Solicitudes pendientes</div></div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-ic ic-verde"><i class="fa-solid fa-user-check"></i></span>
+        <div><div class="n" id="stat-activos">—</div><div class="l">Alumnos activos</div></div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-ic ic-azul"><i class="fa-solid fa-book-open-reader"></i></span>
+        <div><div class="n" id="stat-matriculas">—</div><div class="l">Matrículas totales</div></div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-ic ic-morado"><i class="fa-solid fa-file-circle-check"></i></span>
+        <div><div class="n" id="stat-examenes">—</div><div class="l">Trabajos por revisar</div></div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-ic ic-gris"><i class="fa-solid fa-comments"></i></span>
+        <div><div class="n" id="stat-consultas">—</div><div class="l">Consultas sin responder</div></div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="solicitudes" onclick="switchTab('solicitudes')">
+        <i class="fa-solid fa-clock"></i> Solicitudes
+        <span class="tab-badge" id="badge-sol">0</span>
+      </button>
+      <button class="tab" data-tab="alumnos" onclick="switchTab('alumnos')">
+        <i class="fa-solid fa-users"></i> Alumnos
+      </button>
+      <button class="tab" data-tab="seguimiento" onclick="switchTab('seguimiento')">
+        <i class="fa-solid fa-chart-line"></i> Seguimiento
+      </button>
+      <button class="tab" data-tab="examenes" onclick="switchTab('examenes')">
+        <i class="fa-solid fa-file-circle-check"></i> Trabajos
+        <span class="tab-badge" id="badge-exam">0</span>
+      </button>
+      <button class="tab" data-tab="consultas" onclick="switchTab('consultas')">
+        <i class="fa-solid fa-comments"></i> Consultas
+        <span class="tab-badge" id="badge-cons">0</span>
+      </button>
+      <button class="tab" data-tab="cursos" onclick="switchTab('cursos')">
+        <i class="fa-solid fa-book-open"></i> Cursos
+      </button>
+    </div>
+
+    <div class="tab-panel active" id="panel-solicitudes">
+      <div class="admin-table-wrap">
+        <div class="table-toolbar">
+          <span style="font-size:13px;font-weight:500;color:var(--text)">Solicitudes pendientes de aprobación</span>
+          <input class="search-input" type="text" placeholder="Buscar por nombre, email, DNI..." id="search-sol" oninput="filtrarTabla('sol')"/>
+        </div>
+        <div id="tabla-solicitudes">
+          <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-alumnos">
+      <div class="admin-table-wrap">
+        <div class="table-toolbar">
+          <span style="font-size:13px;font-weight:500;color:var(--text)">Alumnos registrados</span>
+          <input class="search-input" type="text" placeholder="Buscar por nombre, email, DNI..." id="search-alum" oninput="filtrarTabla('alum')"/>
+        </div>
+        <div id="tabla-alumnos">
+          <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-examenes">
+      <div class="admin-table-wrap">
+        <div class="table-toolbar">
+          <span style="font-size:13px;font-weight:500;color:var(--text)">Trabajos finales entregados</span>
+          <select class="search-input" id="filtro-trab" style="width:200px" onchange="filtrarTrabajos()">
+            <option value="pendiente">Por revisar</option>
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <div id="tabla-examenes">
+          <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-seguimiento">
+      <div class="admin-table-wrap">
+        <div class="table-toolbar" style="gap:10px;flex-wrap:wrap">
+          <select class="search-input" id="sg-curso" style="width:340px"></select>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input class="search-input" type="text" placeholder="Buscar alumno..." id="sg-buscar"/>
+            <button class="btn btn-sm btn-ghost" id="sg-csv" title="Descargar para Excel"><i class="fa-solid fa-file-excel"></i> Excel</button>
+          </div>
+        </div>
+        <div id="tabla-seguimiento">
+          <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-consultas">
+      <div class="admin-table-wrap">
+        <div class="table-toolbar">
+          <span style="font-size:13px;font-weight:500;color:var(--text)">Consultas de los alumnos</span>
+          <select class="search-input" id="cs-filtro" style="width:200px">
+            <option value="pendientes">Sin responder</option>
+            <option value="todas">Todas</option>
+          </select>
+        </div>
+        <div id="lista-consultas">
+          <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-cursos">
+      <div class="admin-table-wrap" id="editor-cursos">
+        <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="pie-inst">
+    <div class="pie-inst-in">
+      <span>PROMOVILIDAD · Programa Nacional de Transporte Urbano Sostenible</span>
+      <a href="privacidad.html">Política de privacidad</a>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modal-editor">
+    <div class="modal modal-ancho">
+      <h3 id="me-titulo">Editar</h3>
+      <p id="me-desc" style="margin-bottom:16px"></p>
+      <form class="ed-form" id="me-form" novalidate></form>
+      <div class="modal-acts">
+        <button class="btn btn-ghost" type="button" id="me-cancelar">Cancelar</button>
+        <button class="btn btn-grad" type="button" id="me-guardar"><i class="fa-solid fa-check"></i> Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-datos" role="dialog" aria-modal="true" aria-labelledby="datos-titulo">
+    <div class="modal modal-ancho">
+      <h3 id="datos-titulo">Alumno</h3>
+      <p style="margin-bottom:14px">Datos que el alumno registró en su perfil. Si hay un error, él mismo lo corrige en "Mi perfil".</p>
+      <dl class="datos-lista" id="datos-lista"></dl>
+      <div class="modal-acts">
+        <button class="btn btn-grad" type="button" id="datos-cerrar">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-nota">
+    <div class="modal">
+      <h3>Revisar trabajo final</h3>
+      <p id="modal-nota-desc">Alumno · Curso</p>
+      <div class="modal-nota-wrap">
+        <a class="act-btn ab-ver" id="rev-abrir" href="#" target="_blank" rel="noopener" style="text-align:center;padding:8px">
+          <i class="fa-brands fa-google-drive"></i> Abrir el trabajo en Drive
+        </a>
+        <label>Comentario para el alumno (obligatorio si lo observas)</label>
+        <textarea id="input-comentario" rows="3" placeholder="Qué debe corregir, o una felicitación..."></textarea>
+      </div>
+      <div class="modal-acts">
+        <button class="btn btn-ghost" onclick="cerrarModalNota()">Cancelar</button>
+        <button class="btn btn-ghost" id="btn-observar" onclick="guardarRevision('desaprobado')" style="color:var(--amber)">
+          <i class="fa-solid fa-triangle-exclamation"></i> Observar
+        </button>
+        <button class="btn btn-grad" id="btn-guardar-nota" onclick="guardarRevision('revisado')">
+          <i class="fa-solid fa-check"></i> Conforme
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="js/supabase.js?v=202612051300"></script>
+  <script type="module" src="js/admin.js?v=202612051300"></script>
+  <script type="module" src="js/admin-cursos.js?v=202612051300"></script>
+  <script type="module" src="js/admin-seguimiento.js?v=202612051300"></script>
+</body>
+</html>
