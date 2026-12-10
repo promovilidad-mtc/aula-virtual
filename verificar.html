@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Verificar constancia · PROMOVILIDAD</title>
+  <meta name="description" content="Comprueba la autenticidad de una constancia del Aula Virtual PROMOVILIDAD con su código."/>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"/>
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <link rel="stylesheet" href="css/styles.css?v=202612101830"/>
+  <script src="js/tema.js?v=202612101830"></script>
+  <link rel="stylesheet" href="vendor/fontawesome-6.5.0/css/all.min.css"/>
+</head>
+<body data-page="verificar">
+
+  <div class="pend-page">
+    <a class="pag-logo" href="index.html" title="Aula Virtual PROMOVILIDAD"><img src="assets/logo-promovilidad-color.webp" width="720" height="81" alt="PROMOVILIDAD"/></a>
+    <div class="pend-card ver-card">
+
+      <h2>Verificar constancia</h2>
+      <p>Escribe el código que aparece al pie de la constancia para comprobar que fue emitida por el Aula Virtual PROMOVILIDAD.</p>
+
+      <form class="ver-form" id="ver-form" novalidate>
+        <label class="fl" for="ver-codigo">Código de la constancia</label>
+        <div class="ver-fila">
+          <input class="fi" type="text" id="ver-codigo" placeholder="PMV-26-XXXX-XXXX" maxlength="24"
+                 autocomplete="off" autocapitalize="characters" spellcheck="false"/>
+          <button class="btn btn-grad" type="submit" id="ver-btn"><i class="fa-solid fa-magnifying-glass"></i> Verificar</button>
+        </div>
+      </form>
+
+      <div class="ver-res" id="ver-res" role="status" aria-live="polite" hidden></div>
+
+      <p class="ver-pie"><a href="index.html">Ir al Aula Virtual</a> · <a href="privacidad.html">Política de privacidad</a></p>
+    </div>
+  </div>
+
+  <script type="module" src="js/verificar.js?v=202612101830"></script>
+</body>
+</html>

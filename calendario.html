@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Mi calendario · PROMOVILIDAD</title>
+  <meta name="description" content="Aula Virtual PROMOVILIDAD: cursos de capacitación en Movilidad Urbana Sostenible."/>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"/>
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <link rel="stylesheet" href="css/styles.css?v=202612101830"/>
+  <script src="js/tema.js?v=202612101830"></script>
+  <link rel="stylesheet" href="vendor/fontawesome-6.5.0/css/all.min.css"/>
+</head>
+<body data-page="catalogo" data-vista="calendario">
+
+  <div id="carga-global" class="carga-global" role="status">
+    <div class="carga-caja"><div class="carga-spin"></div><p>Cargando tu calendario...</p></div>
+  </div>
+
+  <header class="cat-header">
+    <a class="cat-brand" href="catalogo.html" title="Mis cursos">
+      <img class="app-logo-img" src="assets/logo-promovilidad-color.webp" width="720" height="81" alt="PROMOVILIDAD"/>
+      <span class="marca-sep"></span><span class="marca-txt">Aula Virtual</span>
+    </a>
+    <div class="cat-user">
+      <a href="perfil.html" class="cat-user-link" title="Mi perfil">
+        <div class="cat-user-av" id="cat-initials">??</div>
+        <div class="cat-user-info">
+          <strong id="cat-nombre">Cargando...</strong>
+          <span id="cat-perfil"></span>
+        </div>
+      </a>
+      <div class="campana" data-campana>
+        <button class="btn btn-sm btn-ghost campana-btn" type="button" aria-label="Avisos" title="Avisos" aria-expanded="false" aria-haspopup="true"><i class="fa-regular fa-bell"></i><span class="campana-n" hidden>0</span></button>
+        <div class="campana-panel" role="dialog" aria-label="Avisos" hidden></div>
+      </div>
+      <a class="btn btn-sm btn-ghost hdr-cal" href="calendario.html" title="Mi calendario" aria-current="page"><i class="fa-regular fa-calendar-days"></i><span class="hdr-cal-txt">Calendario</span></a>
+      <button class="btn btn-sm btn-ghost tema-btn" type="button" data-tema-btn aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><i class="fa-solid fa-moon"></i></button>
+      <button class="btn btn-sm btn-ghost" id="btn-salir">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="cat-body">
+    <a class="det-volver" href="catalogo.html"><i class="fa-solid fa-arrow-left"></i> Mis cursos</a>
+    <div class="cat-hero fu">
+      <h1>Mi calendario</h1>
+      <p>Sesiones en vivo, fechas límite y avisos de tus cursos. Las horas son de Lima.</p>
+    </div>
+    <div class="cal-alumno fu d1" id="cal-alumno">
+      <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Cargando tu calendario...</div>
+    </div>
+  </div>
+
+  <footer class="pie-inst">
+    <div class="pie-inst-in">
+      <span><strong>PROMOVILIDAD</strong> · Programa Nacional de Transporte Urbano Sostenible</span>
+      <a href="privacidad.html">Política de privacidad</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="js/supabase.js?v=202612101830"></script>
+  <script type="module" src="js/app.js?v=202612101830"></script>
+</body>
+</html>
